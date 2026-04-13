@@ -1,0 +1,59 @@
+import asyncHandler from "../middelware/asyncHandler.js"
+import AppError from "../utils/appError.js"
+import userModel from "../models/user.model.js"
+import jwt from "jsonwebtoken"
+import { config } from "../config/config.js"
+
+function sendTokenResponse(user, res, message) {
+
+    const token = jwt.sign({
+        id: user._id,
+    }, config.JWT_SECRET, { expiresIn: '10d' })
+
+    res.cookie("token", token)
+
+    res.status(201).json({
+        message,
+        success: true,
+        user
+    });
+}
+
+
+
+export const register = asyncHandler(async (req, res, next) => {
+    const { email, contact, password, fullname, countryCode, isSeller } = req.body;
+
+    const isUserAlreadyExists = await userModel.findOne({
+        $or: [
+            { email },
+            { contact }
+        ]
+    })
+
+    if (isUserAlreadyExists) {
+        return next(new AppError("user with this email or contact already exists", 400))
+    }
+
+    const user = await userModel.create({
+        email,
+        password,
+        fullname,
+        contact: {
+            country: countryCode,
+            Number: contact
+        },
+        role: isSeller ? "seller" : "buyer",
+
+
+    })
+
+    sendTokenResponse(user, res, "User register successfully");
+
+})
+
+
+
+
+
+
