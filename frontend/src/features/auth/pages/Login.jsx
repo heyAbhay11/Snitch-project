@@ -149,6 +149,16 @@ const Login = () => {
                             </button>
                         </div>
 
+                        <div className="pt-2">
+                            <a
+                                href="api/auth/google"
+                                className="flex w-full items-center justify-center gap-3 rounded-full border border-[#2a2a2a] bg-[#111111] px-4 py-3 text-[#e5e2e1] transition-all duration-300 hover:border-[#94d4b0] hover:text-[#94d4b0] hover:shadow-[0_0_20px_rgba(148,212,176,0.12)]"
+                            >
+                                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#f5f5f5] text-xs font-bold text-[#1a1a1a]">G</span>
+                                <span className="text-[0.625rem] uppercase tracking-[0.25em] font-semibold">Continue with Google</span>
+                            </a>
+                        </div>
+
                         {/* Submit Button */}
                         <div className="pt-6">
                             <button

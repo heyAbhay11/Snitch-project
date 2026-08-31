@@ -7,17 +7,26 @@ const userSchema = new mongoose.Schema({
     email: { type: String, required: true, unique: true },
 
     contact: {
-        country: { type: String, required: true },
-        Number: { type: String, required: true, unique: true }
+        country: { type: String, required: false },
+        Number: { type: String, required: false, unique: true }
     },
 
-    password: { type: String, required: true, select: false },
-    fullname: { type: String, required: true },
+    password: {
+        type: String,
+        required: function () { return !this.googleId }, select: false
+    },
+
+    fullname:
+        { type: String, required: true },
 
     role: {
         type: String,
         enum: ["seller", "buyer"],
-        default: "buyer"
+        default: "buyer",
+    },
+
+    googleId: {
+        type: String,
     }
 })
 
@@ -41,3 +50,9 @@ const userModel = mongoose.model("user", userSchema);
 
 
 export default userModel
+
+
+
+
+
+

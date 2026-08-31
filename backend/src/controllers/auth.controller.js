@@ -70,6 +70,42 @@ export const login = asyncHandler(async (req, res, next) => {
     }
 
     await sendTokenResponse(user, res, "User logged in successfully")
-}
+})
 
-)
+
+
+export const googleCallback = async (req, res) => {
+
+    console.log(req.user)
+
+    if (!req.user) {
+        return next(new AppError("Google authentication failed", 401));
+    }
+
+    const { id, displayName, emails, photos } = req.user
+    const email = emails?.[0]?.value;
+    const profileImage = photos?.[0]?.value;
+
+    if (!email) {
+        return next(new AppError("Google account email not provided", 400));
+    }
+
+    let user = await userModel.findOne({
+        email
+    })
+
+    if (!user) {
+        user = await userModel.create({
+            email,
+            googleID: id,
+            fullname: displayName
+        })
+    }
+
+    const token = jwt.sign({
+        id: user._id,
+    }, config.JWT_SECRET, { expiresIn: '10d' })
+
+    res.cookie("token", token)
+    res.redirect("http://localhost:5173")
+}
