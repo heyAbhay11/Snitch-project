@@ -1,7 +1,7 @@
 import { Router } from 'express'
 import { CreateProduct } from '../controllers/product.controller.js'
 import { authenticateSeller } from '../middelware/auth.middelware.js'
-import { createProductValidation, validationRequest } from "../validation/product.validation.js"
+import { createProductValidation } from "../validation/product.validation.js"
 import multer from 'multer'
 
 const upload = multer({
