@@ -1,6 +1,7 @@
 import express from "express"
 import morgan from "morgan"
-import authrouter from "./routes/auth.routes.js"
+import authRouter from "./routes/auth.routes.js"
+import productRouter from "./routes/product.routes.js";
 import errorHandler from "./middelware/errorHandler.js";
 import cookieParser from 'cookie-parser'
 import cors from 'cors';
@@ -33,8 +34,12 @@ passport.use(new GoogleStrategy({
 
 
 
+//Authentication
+app.use("/api/auth", authRouter)
 
-app.use("/api/auth", authrouter)
+// Products
+app.use("/api/products", productRouter)
+
 
 app.use(errorHandler);
 

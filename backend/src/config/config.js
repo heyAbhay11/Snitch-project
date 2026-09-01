@@ -26,6 +26,11 @@ if (!process.env.NODE_ENV) {
     throw new Error("NODE_ENV is not defined in enviorment variables")
 }
 
+if(!process.env.IMAGEKIT_PRIVATE_KEY){
+    throw new Error("IMAGEKIT_PRIVATE_KEY is not defined in enviorment variables")
+}
+
+
 export const config = {
     MONGO_URI: process.env.MONGO_URI,
     JWT_SECRET: process.env.JWT_SECRET,
@@ -33,6 +38,7 @@ export const config = {
     GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET,
     GOOGLE_CALLBACK_URL: process.env.GOOGLE_CALLBACK_URL,
     NODE_ENV: process.env.NODE_ENV || "development",
+    IMAGEKIT_PRIVATE_KEY: process.env.IMAGEKIT_PRIVATE_KEY
 }
 
 

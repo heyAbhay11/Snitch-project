@@ -8,6 +8,7 @@ function sendTokenResponse(user, res, message) {
 
     const token = jwt.sign({
         id: user._id,
+        role:user.role
     }, config.JWT_SECRET, { expiresIn: '10d' })
 
     res.cookie("token", token)
@@ -21,7 +22,7 @@ function sendTokenResponse(user, res, message) {
 
 
 
-export const register = asyncHandler(async (req, res, next) => {
+export const register = asyncHandler (async (req, res, next) => {
     const { email, contact, password, fullname, countryCode, isSeller } = req.body;
 
     const isUserAlreadyExists = await userModel.findOne({
@@ -35,7 +36,7 @@ export const register = asyncHandler(async (req, res, next) => {
         return next(new AppError("user with this email or contact already exists", 400))
     }
 
-    const user = await userModel.create({
+    const user = await userModel.create ({
         email,
         password,
         fullname,
@@ -104,6 +105,7 @@ export const googleCallback = async (req, res) => {
 
     const token = jwt.sign({
         id: user._id,
+        role:user.role
     }, config.JWT_SECRET, { expiresIn: '10d' })
 
     res.cookie("token", token)
