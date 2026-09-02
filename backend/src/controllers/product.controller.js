@@ -44,3 +44,13 @@ export const CreateProduct = asyncHandler(async (req, res, next) => {
 
 })
 
+export const getSellerProducts = asyncHandler(async(req,res,next)=>{
+    const seller = req.user
+    const products = await productModel.find({seller:seller._id})
+
+    res.status(200).json({
+        message:"Products fetched successfully",
+        success: true,
+        products
+    })
+})

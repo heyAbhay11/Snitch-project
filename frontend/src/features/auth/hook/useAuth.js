@@ -17,7 +17,7 @@ export const useAuth = () => {
         }
     }
 
-    
+
     async function handleLogin({ email, password }) {
         try {
             const data = await loginUser(email, password)

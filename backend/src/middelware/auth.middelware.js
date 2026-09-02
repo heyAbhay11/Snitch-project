@@ -3,6 +3,7 @@ import { config } from "../config/config.js";
 import AppError from "../utils/appError.js";
 import asyncHandler from "./asyncHandler.js";
 import userModel from "../models/user.model.js";
+import productModel from "../models/product.model.js";
 
 export const authenticateSeller = asyncHandler(async (req, res, next) => {
     const token = req.cookies?.token;
@@ -33,4 +34,5 @@ export const authenticateSeller = asyncHandler(async (req, res, next) => {
     }
 
 });
+
 

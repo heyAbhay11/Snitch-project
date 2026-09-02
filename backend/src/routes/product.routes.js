@@ -1,5 +1,5 @@
 import { Router } from 'express'
-import { CreateProduct } from '../controllers/product.controller.js'
+import { CreateProduct,getSellerProducts } from '../controllers/product.controller.js'
 import { authenticateSeller } from '../middelware/auth.middelware.js'
 import { createProductValidation } from "../validation/product.validation.js"
 import multer from 'multer'
@@ -14,9 +14,21 @@ const upload = multer({
 const router = Router()
 
 
+/**
+ * @route POST /api/products
+ * @desc Create a new product
+ * @access Private (Seller only)
+ */
 router.post("/", authenticateSeller, createProductValidation, upload.array('images', 7), CreateProduct)
 
 
+/**
+ * @route GET /api/products/seller
+ * @desc Get all products of the authenticated seller
+ * @access Private (Seller only)
+ */
+
+router.get("/seller",authenticateSeller,getSellerProducts)
 
 
 
