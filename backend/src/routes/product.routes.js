@@ -19,7 +19,7 @@ const router = Router()
  * @desc Create a new product
  * @access Private (Seller only)
  */
-router.post("/", authenticateSeller, createProductValidation, upload.array('images', 7), CreateProduct)
+router.post("/", authenticateSeller, upload.array('images', 7), createProductValidation, CreateProduct)
 
 
 /**

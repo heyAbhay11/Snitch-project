@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router';
 import gsap from 'gsap';
 import { useAuth } from '../hook/useAuth';
 import { Navigate } from 'react-router';
+import Button from '../../../components/Button';
 
 const Login = () => {
 
@@ -65,31 +66,34 @@ const Login = () => {
     };
 
     return (
-        <main className="min-h-screen flex flex-col md:flex-row bg-[#0a0a0a] text-[#e5e2e1] font-sans selection:bg-emerald-500/30 overflow-x-hidden">
+        <main className="min-h-screen flex flex-col md:flex-row bg-[#0a0a0a] text-[#e5e2e1] font-sans selection:bg-emerald-500/30">
             {/* Editorial Image Section - GSAP Infinite Loop */}
-            <section className="flex md:w-1/2 lg:w-3/5 h-[40vh] md:h-screen sticky top-0 bg-white overflow-hidden z-20">
-                <div className="relative w-full h-full overflow-hidden bg-white">
+            <section className="w-full md:w-1/2 lg:w-1/2 h-[35vh] md:h-screen sticky top-0 bg-[#0d0d0d] overflow-hidden z-20">
+                <div className="relative w-full h-full overflow-hidden bg-black">
                     {/* Looping image strip — 2 copies for seamless repeat */}
                     <div ref={stripRef} className="flex flex-col w-full">
                         <img
                             alt="Snitch model design"
-                            className="w-full object-cover"
+                            className="w-full h-auto min-h-screen object-cover"
                             src="/images/banner.png"
                         />
                         <img
                             alt="Snitch model design"
                             aria-hidden="true"
-                            className="w-full object-cover"
+                            className="w-full h-auto min-h-screen object-cover"
                             src="/images/banner.png"
                         />
                     </div>
 
+                    {/* Dark gradient overlay for readability */}
+                    <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
+
                     {/* Brand Anchor Overlay */}
-                    <div className="absolute bottom-12 left-8 lg:bottom-16 lg:left-16 z-10 max-w-[calc(100%-4rem)]">
-                        <h1 className="text-4xl lg:text-7xl font-extrabold tracking-[0.2em] text-[#000000] leading-[1.1] drop-shadow-[0_0_20px_rgba(255,255,255,0.3)] wrap-break-word">
+                    <div className="absolute bottom-8 left-6 md:bottom-12 md:left-10 lg:bottom-16 lg:left-14 z-10 max-w-[calc(100%-3rem)]">
+                        <h1 className="text-4xl md:text-5xl lg:text-7xl font-extrabold tracking-[0.2em] text-white leading-none drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
                             SNITCH
                         </h1>
-                        <p className="mt-6 text-[#1a1c1e] tracking-[0.3em] uppercase text-[10px] lg:text-xs font-semibold opacity-80">
+                        <p className="mt-4 text-[#94d4b0] tracking-[0.25em] uppercase text-xs md:text-sm font-semibold">
                             Curated Fashion Collective
                         </p>
                     </div>
@@ -97,30 +101,30 @@ const Login = () => {
             </section>
 
             {/* Right Side: Login Form Section */}
-            <section className="flex-1 flex items-center justify-center relative bg-[#0a0a0a] px-8 py-20 md:px-16 lg:px-24">
+            <section className="w-full md:w-1/2 lg:w-1/2 flex items-center justify-center relative bg-[#0a0a0a] px-6 sm:px-10 md:px-12 lg:px-16 py-12 md:py-20">
                 {/* Subtle Ambient Background Glow */}
-                <div className="absolute top-1/4 -right-20 w-96 h-96 bg-emerald-900/10 blur-[120px] rounded-full pointer-events-none"></div>
-                <div className="absolute bottom-1/4 -left-20 w-96 h-96 bg-emerald-900/5 blur-[120px] rounded-full pointer-events-none"></div>
+                <div className="absolute top-1/4 -right-20 w-96 h-96 bg-emerald-900/15 blur-[120px] rounded-full pointer-events-none" />
+                <div className="absolute bottom-1/4 -left-20 w-96 h-96 bg-emerald-900/10 blur-[120px] rounded-full pointer-events-none" />
 
                 <div className="w-full max-w-md relative z-10">
-                    <header className="mb-12">
-                        <h2 className="text-3xl lg:text-4xl font-bold tracking-[0.02em] text-[#e5e2e1] mb-4">Sign In</h2>
-                        <p className="text-[#8a938c] text-sm tracking-wide">Enter your credentials to access the atelier.</p>
+                    <header className="mb-10">
+                        <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-[#e5e2e1] mb-3">Sign In</h2>
+                        <p className="text-[#8a938c] text-sm md:text-base">Enter your credentials to access the atelier.</p>
                     </header>
 
-                    <form onSubmit={handleSubmit} className="space-y-10">
+                    <form onSubmit={handleSubmit} className="space-y-6">
                         {/* Email Address */}
                         <div className="relative group">
-                            <label className="block text-[0.625rem] uppercase tracking-[0.2em] text-[#8a938c] mb-2 group-focus-within:text-[#94d4b0] transition-colors" htmlFor="email">
+                            <label className="block text-xs uppercase tracking-[0.15em] font-semibold text-[#a0a8a2] mb-2 group-focus-within:text-[#94d4b0] transition-colors" htmlFor="email">
                                 Email Address
                             </label>
                             <input
-                                className="w-full bg-transparent border-0 border-b border-[#2a2a2a] py-3 px-0 text-[#e5e2e1] placeholder-[#404943] focus:ring-0 focus:border-[#94d4b0] transition-all duration-500 text-sm outline-none shadow-none focus:shadow-[0_4px_12px_-2px_rgba(148,212,176,0.12)]"
+                                className="w-full bg-[#121212] border border-[#2a2a2a] rounded-lg px-4 py-3.5 text-base text-[#e5e2e1] placeholder-[#4f5752] focus:ring-1 focus:ring-[#94d4b0] focus:border-[#94d4b0] transition-all duration-300 outline-none shadow-sm"
                                 id="email"
                                 name="email"
                                 value={formData.email}
                                 onChange={handleChange}
-                                placeholder="abc@gmail.com"
+                                placeholder="name@example.com"
                                 type="email"
                                 required
                             />
@@ -128,11 +132,16 @@ const Login = () => {
 
                         {/* Password */}
                         <div className="relative group">
-                            <label className="block text-[0.625rem] uppercase tracking-[0.2em] text-[#8a938c] mb-2 group-focus-within:text-[#94d4b0] transition-colors" htmlFor="password">
-                                Password
-                            </label>
+                            <div className="flex items-center justify-between mb-2">
+                                <label className="block text-xs uppercase tracking-[0.15em] font-semibold text-[#a0a8a2] group-focus-within:text-[#94d4b0] transition-colors" htmlFor="password">
+                                    Password
+                                </label>
+                                <button type="button" className="text-xs tracking-wider text-[#8a938c] hover:text-[#94d4b0] transition-colors font-medium">
+                                    Forgot Password?
+                                </button>
+                            </div>
                             <input
-                                className="w-full bg-transparent border-0 border-b border-[#2a2a2a] py-3 px-0 text-[#e5e2e1] placeholder-[#404943] focus:ring-0 focus:border-[#94d4b0] transition-all duration-500 text-sm outline-none shadow-none focus:shadow-[0_4px_12px_-2px_rgba(148,212,176,0.12)]"
+                                className="w-full bg-[#121212] border border-[#2a2a2a] rounded-lg px-4 py-3.5 text-base text-[#e5e2e1] placeholder-[#4f5752] focus:ring-1 focus:ring-[#94d4b0] focus:border-[#94d4b0] transition-all duration-300 outline-none shadow-sm"
                                 id="password"
                                 name="password"
                                 value={formData.password}
@@ -143,36 +152,35 @@ const Login = () => {
                             />
                         </div>
 
-                        <div className="flex justify-end">
-                            <button type="button" className="text-[10px] tracking-widest text-[#8a938c] hover:text-[#94d4b0] transition-colors uppercase">
-                                Forgot Password?
-                            </button>
+                        {/* Submit Button */}
+                        <div className="pt-2">
+                            <Button type="submit" variant="primary">
+                                Sign In
+                            </Button>
                         </div>
 
-                        <div className="pt-2">
+                        {/* Divider */}
+                        <div className="relative flex items-center justify-center my-6">
+                            <div className="border-t border-[#222222] w-full" />
+                            <span className="bg-[#0a0a0a] px-4 text-xs uppercase tracking-widest text-[#666e69]">Or</span>
+                            <div className="border-t border-[#222222] w-full" />
+                        </div>
+
+                        {/* Google Auth */}
+                        <div>
                             <a
                                 href="api/auth/google"
-                                className="flex w-full items-center justify-center gap-3 rounded-full border border-[#2a2a2a] bg-[#111111] px-4 py-3 text-[#e5e2e1] transition-all duration-300 hover:border-[#94d4b0] hover:text-[#94d4b0] hover:shadow-[0_0_20px_rgba(148,212,176,0.12)]"
+                                className="flex w-full items-center justify-center gap-3 rounded-lg border border-[#2a2a2a] bg-[#121212] px-4 py-3.5 text-[#e5e2e1] transition-all duration-300 hover:border-[#94d4b0] hover:text-[#94d4b0] hover:bg-[#161616]"
                             >
-                                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#f5f5f5] text-xs font-bold text-[#1a1a1a]">G</span>
-                                <span className="text-[0.625rem] uppercase tracking-[0.25em] font-semibold">Continue with Google</span>
+                                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#ffffff] text-xs font-bold text-[#1a1a1a]">G</span>
+                                <span className="text-xs uppercase tracking-[0.2em] font-semibold">Continue with Google</span>
                             </a>
                         </div>
 
-                        {/* Submit Button */}
-                        <div className="pt-6">
-                            <button
-                                className="w-full cursor-pointer bg-linear-to-br from-[#94d4b0] to-[#014029] text-[#003823] font-bold py-5 tracking-[0.25em] uppercase text-xs transition-all duration-700 hover:shadow-[0_0_25px_rgba(148,212,176,0.25)] hover:scale-[1.01] active:scale-[0.99] active:opacity-90"
-                                type="submit"
-                            >
-                                Sign In
-                            </button>
-                        </div>
-
-                        <div className="text-center mt-12">
-                            <p className="text-[0.625rem] tracking-[0.2em] text-[#8a938c] uppercase">
-                                New to the Collective?
-                                <Link className="text-[#94d4b0] ml-3 hover:text-emerald-300 transition-colors font-semibold" to="/register">Create Account</Link>
+                        <div className="text-center pt-4">
+                            <p className="text-xs md:text-sm text-[#8a938c]">
+                                New to the Collective?{' '}
+                                <Link className="text-[#94d4b0] hover:underline font-semibold ml-1" to="/register">Create Account</Link>
                             </p>
                         </div>
                     </form>

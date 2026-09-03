@@ -23,6 +23,7 @@ export const getSellerProducts = async () => {
         const response = await productApi.get("/seller")
         return response.data
     } catch (error) {
-        console.error('Fetching seller products failed:`, error.response?.data || error.message);')
+        console.error('Fetching seller products failed:', error.response?.data || error.message);
+        throw error;
     }
 }
